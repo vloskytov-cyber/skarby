@@ -1020,6 +1020,107 @@ button {
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
+  
+/* КЕРІВНИКИ ПРОМЕНІВ */
+
+.modal-leaders {
+  margin-top: 28px;
+}
+
+.modal-leaders > h3 {
+  color: var(--gold);
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+.leader-profile {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  margin-bottom: 13px;
+  background: var(--panel-light);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.leader-photo {
+  width: 105px;
+  height: 120px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 11px;
+  border: 1px solid var(--gold);
+  background: var(--bg-deep);
+}
+
+.leader-details {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.leader-details h4 {
+  color: var(--gold-light);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.leader-details a {
+  color: var(--text);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.leader-details a:hover {
+  color: var(--gold);
+}
+
+.leader-role {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.no-leader {
+  padding: 15px;
+  background: var(--panel-light);
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+.leader-plan {
+  margin-top: 12px;
+  display: inline-flex;
+}
+
+.plan-disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+@media (max-width: 480px) {
+  .leader-profile {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .leader-photo {
+    width: 82px;
+    height: 100px;
+  }
+
+  .leader-details h4 {
+    font-size: 14px;
+  }
+
+  .leader-details a {
+    font-size: 12px;
+  }
+}
+
   *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;

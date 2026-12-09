@@ -405,7 +405,7 @@ button {
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -429,12 +429,16 @@ button {
 }
 
 .gallery-photo {
+  position: relative;
   overflow: hidden;
   border-radius: 18px;
   background: var(--panel);
   border: 1px solid var(--border);
   aspect-ratio: 4 / 3;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  padding: 0;
+  width: 100%;
 }
 
 .gallery-photo img {
@@ -449,12 +453,146 @@ button {
   transform: scale(1.05);
 }
 
+.gallery-photo:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.gallery-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.gallery-controls[hidden] {
+  display: none;
+}
+
+.gallery-more {
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  padding: 12px 24px;
+  background: transparent;
+  color: var(--gold-light);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.gallery-more:hover {
+  background: var(--gold);
+  color: var(--bg-deep);
+  transform: translateY(-2px);
+}
+
+.gallery-more span {
+  margin-left: 8px;
+}
+
+.gallery-count {
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .gallery-note,
 .small-note {
   text-align: center;
   color: var(--muted);
   font-size: 12px;
   margin-top: 20px;
+}
+
+/* Повноекранний перегляд фотографій */
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(3, 8, 17, 0.96);
+  align-items: center;
+  justify-content: center;
+  padding: 65px 85px;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  gap: 15px;
+}
+
+.lightbox-content img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100% - 35px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-content p {
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 28px;
+  border: 0;
+  background: transparent;
+  color: var(--gold);
+  font-size: 44px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 65px;
+  border: 1px solid rgba(239, 198, 107, 0.5);
+  border-radius: 12px;
+  background: rgba(25, 41, 67, 0.8);
+  color: var(--gold-light);
+  font-size: 42px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  z-index: 2;
+}
+
+.lightbox-arrow:hover {
+  background: var(--gold);
+  color: var(--bg-deep);
+}
+
+.lightbox-prev {
+  left: 18px;
+}
+
+.lightbox-next {
+  right: 18px;
 }
 
 .idea-box {
@@ -618,6 +756,8 @@ button {
   font-size: 11px;
 }
 
+/* Вікно променів */
+
 .modal {
   display: none;
   position: fixed;
@@ -701,6 +841,8 @@ button {
   outline-offset: 4px;
 }
 
+/* Адаптація для планшетів */
+
 @media (max-width: 900px) {
   .nav-links {
     gap: 12px;
@@ -718,6 +860,8 @@ button {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Адаптація для телефонів */
 
 @media (max-width: 700px) {
   .nav {
@@ -803,8 +947,19 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .rays-grid,
-  .gallery-grid,
+  .rays-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .gallery-photo {
+    border-radius: 12px;
+  }
+
   .contacts-grid {
     grid-template-columns: 1fr;
   }
@@ -824,6 +979,41 @@ button {
 
   .idea-box {
     padding: 30px 20px;
+  }
+
+  .lightbox {
+    padding: 65px 12px;
+  }
+
+  .lightbox-arrow {
+    top: auto;
+    bottom: 12px;
+    width: 48px;
+    height: 48px;
+    font-size: 32px;
+  }
+
+  .lightbox-prev {
+    left: calc(50% - 58px);
+  }
+
+  .lightbox-next {
+    right: calc(50% - 58px);
+  }
+
+  .lightbox-close {
+    top: 12px;
+    right: 16px;
+  }
+
+  .lightbox-content img {
+    max-height: calc(100% - 75px);
+  }
+}
+
+@media (max-width: 380px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
   }
 }
 

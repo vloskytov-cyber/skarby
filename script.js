@@ -43,8 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
         {
           name: "Тякова Устінья Євгенівна",
           phone: "+380 63 630 37 57",
-          telegram: "@ustishnaa",
-          photo: "images/sport-leader.webp"
+          telegram: "@ustishnaa"
         }
       ]
     },
@@ -70,8 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
           name: "Лоскутов Вадим Русланович",
           role: "Голова променю",
           phone: "+380 50 744 31 52",
-          telegram: "@Vaixksks",
-          photo: "images/discipline-leader.webp"
+          telegram: "@Vaixksks"
         }
       ]
     },
@@ -96,8 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
         {
           name: "Гребенюк Ніколь Олександрівна",
           phone: "+380 66 351 50 98",
-          telegram: "@g_nikol_33",
-          photo: "images/ecology-leader.webp"
+          telegram: "@g_nikol_33"
         }
       ]
     },
@@ -121,15 +118,13 @@ document.addEventListener("DOMContentLoaded", () => {
       leaders: [
         {
           name: "Шуліко Софія Юріївна",
-          phone: "+380 68 900 11 35",
-          photo: "images/culture-sofia.webp"
+          phone: "+380 68 900 11 35"
         },
         {
           name: "Сич Вікторія Олександрівна",
           role: "2-га голова культурно-масового променя",
           phone: "+380 98 050 92 52",
-          telegram: "@SvikysikS",
-          photo: "images/culture-viktoria.webp"
+          telegram: "@SvikysikS"
         }
       ]
     },
@@ -173,8 +168,7 @@ document.addEventListener("DOMContentLoaded", () => {
         {
           name: "Мазур Кіра Євгенівна",
           phone: "+380 99 952 49 60",
-          telegram: "@Kira203_k",
-          photo: "images/patriot-leader.webp"
+          telegram: "@Kira203_k"
         }
       ]
     }
@@ -244,16 +238,6 @@ document.addEventListener("DOMContentLoaded", () => {
           const profile = document.createElement("div");
           profile.className = "leader-profile";
 
-          const photo = document.createElement("img");
-          photo.className = "leader-photo";
-          photo.src = leader.photo;
-          photo.alt = leader.name;
-          photo.loading = "lazy";
-
-          photo.onerror = () => {
-            photo.style.display = "none";
-          };
-
           const details = document.createElement("div");
           details.className = "leader-details";
 
@@ -277,12 +261,12 @@ document.addEventListener("DOMContentLoaded", () => {
             const telegram = document.createElement("a");
             telegram.href = "https://t.me/" + leader.telegram.replace("@", "");
             telegram.target = "_blank";
-            telegram.rel = "noopener";
+            telegram.rel = "noopener noreferrer";
             telegram.textContent = "✈️ Telegram: " + leader.telegram;
             details.appendChild(telegram);
           }
 
-          profile.append(photo, details);
+          profile.appendChild(details);
           leadersContainer.appendChild(profile);
         });
 
@@ -300,15 +284,19 @@ document.addEventListener("DOMContentLoaded", () => {
           patriot: ""
         };
 
-        if (planLinks[card.dataset.ray]) {
-          planButton.href = planLinks[card.dataset.ray];
+        const planLink = planLinks[card.dataset.ray];
+
+        if (planLink) {
+          planButton.href = planLink;
           planButton.target = "_blank";
-          planButton.rel = "noopener";
+          planButton.rel = "noopener noreferrer";
         } else {
           planButton.href = "#";
           planButton.classList.add("plan-disabled");
           planButton.textContent = "📋 План роботи — незабаром";
-          planButton.addEventListener("click", event => event.preventDefault());
+          planButton.addEventListener("click", event => {
+            event.preventDefault();
+          });
         }
 
         leadersContainer.appendChild(planButton);
@@ -407,6 +395,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderGallery() {
+    if (!gallery) return;
+
     gallery.innerHTML = "";
 
     allPhotos.slice(0, visiblePhotos).forEach((photo, index) => {
@@ -442,7 +432,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function openPhoto(index) {
-    if (!allPhotos.length || !lightbox) return;
+    if (!allPhotos.length || !lightbox || !lightboxImage || !lightboxCounter) return;
 
     currentPhoto = index;
     updateLightbox();
@@ -455,6 +445,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function updateLightbox() {
+    if (!lightboxImage || !lightboxCounter || !allPhotos.length) return;
+
     const photo = allPhotos[currentPhoto];
 
     lightboxImage.src = photo.download_url;
@@ -482,7 +474,8 @@ document.addEventListener("DOMContentLoaded", () => {
     lightbox.classList.remove("active");
     lightbox.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
-    lightboxImage.src = "";
+
+    if (lightboxImage) lightboxImage.src = "";
   }
 
   if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);

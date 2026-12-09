@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b30">
+  <meta name="description" content="СКАРБИ — Спілка креативних активних романтичних бережливих Одеського ліцею №49.">
+  <meta name="keywords" content="СКАРБИ, Одеський ліцей 49, промені, учнівське самоврядування">
+  <title>СКАРБИ | Одеський ліцей №49</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="header">
+  <div class="container nav">
+    <a href="#home" class="logo">СКАРБИ<span>.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Головна</a>
+      <a href="#about">Про нас</a>
+      <a href="#rays">Промені</a>
+      <a href="#events">Заходи</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#join">Приєднатися</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <span class="eyebrow">ОДЕСЬКИЙ ЛІЦЕЙ №49</span>
+        <h1>Ми створюємо<br><span>зміни разом.</span></h1>
+        <p class="hero-name">
+          СКАРБИ — Спілка креативних активних романтичних бережливих.
+        </p>
+        <p class="hero-description">
+          Об'єднуємо активних учнів, втілюємо ідеї та робимо шкільне життя
+          яскравішим, цікавішим і добрішим.
+        </p>
+        <div class="hero-buttons">
+          <a href="#rays" class="btn btn-primary">Наші промені</a>
+          <a href="#join" class="btn btn-outline">Стати частиною команди</a>
+        </div>
+      </div>
+
+      <div class="hero-sun" aria-label="Сонце з шістьма променями">
+        <div class="sun-ray ray-one"></div>
+        <div class="sun-ray ray-two"></div>
+        <div class="sun-ray ray-three"></div>
+        <div class="sun-ray ray-four"></div>
+        <div class="sun-ray ray-five"></div>
+        <div class="sun-ray ray-six"></div>
+        <div class="sun-center">С</div>
+      </div>
+    </div>
+    <div class="hero-bottom">ТВОЯ ШКОЛА. ТВОЇ ІДЕЇ. ТВОЇ ЗМІНИ.</div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">ХТО МИ?</span>
+        <h2>Більше, ніж просто організація</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-main">
+          <h3>СКАРБИ — це команда, яка діє!</h3>
+          <p>
+            Ми — спілка учнів, які прагнуть зробити життя Одеського ліцею №49
+            активнішим, цікавішим та дружнішим.
+          </p>
+          <p>
+            Ми організовуємо заходи, підтримуємо ініціативи, допомагаємо
+            іншим, дбаємо про довкілля та створюємо можливості для кожного.
+          </p>
+          <p>
+            Наша головна цінність — кожен учень може запропонувати ідею
+            та долучитися до її втілення.
+          </p>
+        </div>
+
+        <div class="about-stats">
+          <div class="stat-card">
+            <strong>6</strong>
+            <span>напрямів діяльності</span>
+          </div>
+          <div class="stat-card">
+            <strong>1</strong>
+            <span>велика команда</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rays-section" id="rays">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">НАШІ НАПРЯМИ</span>
+        <h2>Шість променів СКАРБІВ</h2>
+        <p>Кожен промінь — окрема справа, але всі ми працюємо разом.</p>
+      </div>
+
+      <div class="rays-grid">
+        <button class="ray-card" data-ray="sport">
+          <span class="ray-icon">⚽</span>
+          <h3>Спортивний</h3>
+          <p>Рух, активність і здоровий спосіб життя.</p>
+          <span class="card-more">Дізнатися більше →</span>
+        </button>
+
+        <button class="ray-card" data-ray="discipline">
+          <span class="ray-icon">⭐</span>
+          <h3>Дисципліна і порядок</h3>
+          <p>Комфорт, відповідальність і повага.</p>
+          <span class="card-more">Дізнатися більше →</span>
+        </button>
+
+        <button class="ray-card" data-ray="ecology">
+          <span class="ray-icon">🌱</span>
+          <h3>Екологічний</h3>
+          <p>Турбота про природу та чисте довкілля.</p>
+          <span class="card-more">Дізнатися більше →</span>
+        </button>
+
+        <button class="ray-card" data-ray="culture">
+          <span class="ray-icon">🎭</span>
+          <h3>Культурно-масовий</h3>
+          <p>Творчість, свята та шкільні традиції.</p>
+          <span class="card-more">Дізнатися більше →</span>
+        </button>
+
+        <button class="ray-card" data-ray="volunteer">
+          <span class="ray-icon">💛</span>
+          <h3>Волонтерський</h3>
+          <p>Допомога, добрі справи та підтримка.</p>
+          <span class="card-more">Дізнатися більше →</span>
+        </button>
+
+        <button class="ray-card" data-ray="patriot">
+          <span class="ray-icon">🇺🇦</span>
+          <h3>Патріотично-державний</h3>
+          <p>Повага до України, її історії та культури.</p>
+          <span class="card-more">Дізнатися більше →</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="events">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">ШКІЛЬНЕ ЖИТТЯ</span>
+        <h2>Наші заходи</h2>
+        <p>Тут з'являтимуться новини про події та ініціативи СКАРБІВ.</p>
+      </div>
+
+      <div class="empty-state">
+        <span>✨</span>
+        <h3>Попереду багато цікавого!</h3>
+        <p>Незабаром тут будуть анонси, результати та історії наших заходів.</p>
+        <a href="#ideas" class="text-link">Запропонувати захід →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section gallery-section" id="gallery">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">НАШІ МОМЕНТИ</span>
+        <h2>Фотогалерея</h2>
+        <p>Найяскравіші моменти шкільного життя.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-placeholder">
+          <span>📸</span>
+          <p>Фото наших заходів</p>
+        </div>
+        <div class="gallery-placeholder">
+          <span>🌟</span>
+          <p>Наші досягнення</p>
+        </div>
+        <div class="gallery-placeholder">
+          <span>🤝</span>
+          <p>Добрі справи</p>
+        </div>
+      </div>
+      <p class="gallery-note">Фотографії додаватимемо до галереї окремо.</p>
+    </div>
+  </section>
+
+  <section class="section ideas-section" id="ideas">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">ТВОЯ ІДЕЯ МАЄ ЗНАЧЕННЯ</span>
+        <h2>Маєш власну ідею?</h2>
+        <p>Ми відкриті до пропозицій кожного учня!</p>
+      </div>
+
+      <div class="idea-box">
+        <div class="idea-icon">💡</div>
+        <h3>Поділися своєю ідеєю з головою СКАРБІВ!</h3>
+        <p>
+          Хочеш організувати конкурс, акцію, спортивне змагання,
+          благодійний захід або маєш іншу цікаву пропозицію?
+          Напиши безпосередньо голові СКАРБІВ у Telegram.
+        </p>
+        <a class="btn btn-primary telegram-button"
+           href="https://t.me/Vaixksks"
+           target="_blank"
+           rel="noopener">
+          Написати голові СКАРБІВ у Telegram →
+        </a>
+        <p class="telegram-handle">Telegram: @Vaixksks</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section join-section" id="join">
+    <div class="container join-content">
+      <div>
+        <span class="eyebrow">СТАНЬ ЧАСТИНОЮ КОМАНДИ</span>
+        <h2>Твоя ідея може змінити школу!</h2>
+        <p>
+          Якщо ти активний, креативний і хочеш долучатися до шкільного життя —
+          ми чекаємо саме на тебе.
+        </p>
+      </div>
+      <a class="btn btn-light"
+         href="https://docs.google.com/forms/d/e/1FAIpQLSc56YhEZFiNMDvA7xtD1uiIU5x2cRqgJ0Si5pADzY_9wr4GRA/viewform"
+         target="_blank"
+         rel="noopener">
+        Заповнити анкету →
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="contacts">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">МИ НА ЗВ'ЯЗКУ</span>
+        <h2>Контакти</h2>
+        <p>Звертайся з питаннями, ідеями та пропозиціями.</p>
+      </div>
+
+      <div class="contacts-grid">
+        <article class="contact-card">
+          <span class="contact-icon">👑</span>
+          <h3>Лоскутов Вадим</h3>
+          <p class="contact-role">Голова «СКАРБІВ»</p>
+          <a href="tel:+380507443152">+380 50 744 31 52</a>
+          <a href="https://t.me/Vaixksks" target="_blank" rel="noopener">Telegram: @Vaixksks</a>
+          <a href="viber://chat?number=%2B380507443152">Написати у Viber</a>
+        </article>
+
+        <article class="contact-card">
+          <span class="contact-icon">🌟</span>
+          <h3>Дігол Анна</h3>
+          <p class="contact-role">Президент ліцею</p>
+          <a href="tel:+380951365794">+380 95 136 57 94</a>
+          <a href="https://t.me/annushkadigol" target="_blank" rel="noopener">Telegram: @annushkadigol</a>
+          <a href="viber://chat?number=%2B380951365794">Написати у Viber</a>
+        </article>
+
+        <article class="contact-card">
+          <span class="contact-icon">🏫</span>
+          <h3>Харчова Ольга Сергіївна</h3>
+          <p class="contact-role">Заступник директора</p>
+          <a href="tel:+380981129045">+380 98 112 90 45</a>
+          <a href="viber://chat?number=%2B380981129045">Написати у Viber</a>
+          <span class="contact-muted">Telegram відсутній</span>
+        </article>
+      </div>
+
+      <div class="school-channel">
+        <p>Офіційний Telegram-канал ліцею</p>
+        <a href="https://t.me/odesa_lyceum49" target="_blank" rel="noopener">
+          @odesa_lyceum49 →
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-content">
+    <a href="#home" class="logo">СКАРБИ<span>.</span></a>
+    <p>Спілка креативних активних романтичних бережливих</p>
+    <p>© 2026 Одеський ліцей №49</p>
+  </div>
+</footer>
+
+<div class="modal" id="rayModal" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="closeModal" aria-label="Закрити">×</button>
+    <div class="modal-icon" id="modalIcon"></div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalDescription"></p>
+    <h3>Наші завдання</h3>
+    <ul id="modalTasks"></ul>
+    <h3>Приклади заходів</h3>
+    <ul id="modalEvents"></ul>
+    <button class="btn btn-primary modal-close-button" id="modalCloseButton">
+      Зрозуміло
+    </button>
+  </div>
+</div>
+
+</body>
+</html>

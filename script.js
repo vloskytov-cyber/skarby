@@ -1,7 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // Мобільне меню
+  // МОБІЛЬНЕ МЕНЮ
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
 
@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Інформація про шість променів
+  // ІНФОРМАЦІЯ ПРО ПРОМЕНІ ТА ЇХНІХ КЕРІВНИКІВ
   const rayInformation = {
     sport: {
       icon: "⚽",
@@ -38,6 +38,14 @@ document.addEventListener("DOMContentLoaded", () => {
         "Веселі старти та естафети",
         "День активності",
         "Шкільні челенджі"
+      ],
+      leaders: [
+        {
+          name: "Тякова Устінья Євгенівна",
+          phone: "+380 63 630 37 57",
+          telegram: "@ustishnaa",
+          photo: "images/sport-leader.jpg"
+        }
       ]
     },
 
@@ -56,6 +64,15 @@ document.addEventListener("DOMContentLoaded", () => {
         "Тиждень ввічливості",
         "Ініціатива «День без запізнень»",
         "Інформаційні нагадування"
+      ],
+      leaders: [
+        {
+          name: "Лоскутов Вадим Русланович",
+          role: "Голова променю",
+          phone: "+380 50 744 31 52",
+          telegram: "@Vaixksks",
+          photo: "images/discipline-leader.jpg"
+        }
       ]
     },
 
@@ -74,6 +91,14 @@ document.addEventListener("DOMContentLoaded", () => {
         "Екологічні акції",
         "Збір макулатури",
         "Озеленення шкільного простору"
+      ],
+      leaders: [
+        {
+          name: "Гребенюк Ніколь Олександрівна",
+          phone: "+380 66 351 50 98",
+          telegram: "@g_nikol_33",
+          photo: "images/ecology-leader.jpg"
+        }
       ]
     },
 
@@ -92,6 +117,19 @@ document.addEventListener("DOMContentLoaded", () => {
         "Концерти та творчі вечори",
         "Фотоконкурси",
         "Святкові флешмоби"
+      ],
+      leaders: [
+        {
+          name: "Шуліко Софія Юріївна",
+          phone: "+380 68 900 11 35",
+          photo: "images/culture-sofia.jpg"
+        },
+        {
+          name: "Сич Вікторія Олександрівна",
+          phone: "+380 98 050 92 52",
+          telegram: "@SvikysikS",
+          photo: "images/culture-viktoria.jpg"
+        }
       ]
     },
 
@@ -110,7 +148,8 @@ document.addEventListener("DOMContentLoaded", () => {
         "Акції допомоги тваринам",
         "Збір необхідних речей",
         "Тиждень добрих справ"
-      ]
+      ],
+      leaders: []
     },
 
     patriot: {
@@ -128,11 +167,19 @@ document.addEventListener("DOMContentLoaded", () => {
         "Вікторини про Україну",
         "Тематичні виставки",
         "Заходи до державних свят"
+      ],
+      leaders: [
+        {
+          name: "Мазур Кіра Євгенівна",
+          phone: "+380 99 952 49 60",
+          telegram: "@Kira203_k",
+          photo: "images/patriot-leader.jpg"
+        }
       ]
     }
   };
 
-  // Вікно променів
+  // ВІКНО ПРОМЕНІВ
   const modal = document.getElementById("rayModal");
   const modalIcon = document.getElementById("modalIcon");
   const modalTitle = document.getElementById("modalTitle");
@@ -146,6 +193,13 @@ document.addEventListener("DOMContentLoaded", () => {
     modal && modalIcon && modalTitle && modalDescription &&
     modalTasks && modalEvents && closeModal && modalCloseButton
   ) {
+    // Створюємо місце для інформації про керівників
+    const leadersContainer = document.createElement("div");
+    leadersContainer.id = "modalLeaders";
+    leadersContainer.className = "modal-leaders";
+
+    modalCloseButton.before(leadersContainer);
+
     document.querySelectorAll(".ray-card").forEach(card => {
       card.addEventListener("click", () => {
         const ray = rayInformation[card.dataset.ray];
@@ -157,6 +211,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         modalTasks.replaceChildren();
         modalEvents.replaceChildren();
+        leadersContainer.replaceChildren();
 
         ray.tasks.forEach(task => {
           const li = document.createElement("li");
@@ -169,6 +224,91 @@ document.addEventListener("DOMContentLoaded", () => {
           li.textContent = eventName;
           modalEvents.appendChild(li);
         });
+
+        // КЕРІВНИКИ ПРОМЕНЮ
+        const leadersHeading = document.createElement("h3");
+        leadersHeading.textContent = "Керівник променю";
+        leadersContainer.appendChild(leadersHeading);
+
+        if (ray.leaders.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "no-leader";
+          empty.textContent = "Керівника поки не визначено 💛";
+          leadersContainer.appendChild(empty);
+        }
+
+        ray.leaders.forEach(leader => {
+          const profile = document.createElement("div");
+          profile.className = "leader-profile";
+
+          const photo = document.createElement("img");
+          photo.className = "leader-photo";
+          photo.src = leader.photo;
+          photo.alt = leader.name;
+          photo.loading = "lazy";
+
+          photo.onerror = () => {
+            photo.style.display = "none";
+          };
+
+          const details = document.createElement("div");
+          details.className = "leader-details";
+
+          const name = document.createElement("h4");
+          name.textContent = leader.name;
+          details.appendChild(name);
+
+          if (leader.role) {
+            const role = document.createElement("p");
+            role.className = "leader-role";
+            role.textContent = leader.role;
+            details.appendChild(role);
+          }
+
+          const phone = document.createElement("a");
+          phone.href = "tel:" + leader.phone.replace(/\s/g, "");
+          phone.textContent = "📞 " + leader.phone;
+          details.appendChild(phone);
+
+          if (leader.telegram) {
+            const telegram = document.createElement("a");
+            telegram.href = "https://t.me/" + leader.telegram.replace("@", "");
+            telegram.target = "_blank";
+            telegram.rel = "noopener";
+            telegram.textContent = "✈️ Telegram: " + leader.telegram;
+            details.appendChild(telegram);
+          }
+
+          profile.append(photo, details);
+          leadersContainer.appendChild(profile);
+        });
+
+        // КНОПКА ПЛАНУ РОБОТИ
+        const planButton = document.createElement("a");
+        planButton.className = "btn btn-primary leader-plan";
+        planButton.textContent = "📋 План роботи";
+
+        const planLinks = {
+          sport: "",
+          discipline: "",
+          ecology: "",
+          culture: "",
+          volunteer: "",
+          patriot: ""
+        };
+
+        if (planLinks[card.dataset.ray]) {
+          planButton.href = planLinks[card.dataset.ray];
+          planButton.target = "_blank";
+          planButton.rel = "noopener";
+          leadersContainer.appendChild(planButton);
+        } else {
+          planButton.href = "#";
+          planButton.classList.add("plan-disabled");
+          planButton.textContent = "📋 План роботи — незабаром";
+          planButton.addEventListener("click", event => event.preventDefault());
+          leadersContainer.appendChild(planButton);
+        }
 
         modal.classList.add("active");
         modal.setAttribute("aria-hidden", "false");
@@ -187,9 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
     modalCloseButton.addEventListener("click", hideModal);
 
     modal.addEventListener("click", event => {
-      if (event.target === modal) {
-        hideModal();
-      }
+      if (event.target === modal) hideModal();
     });
 
     document.addEventListener("keydown", event => {
@@ -224,9 +362,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "https://api.github.com/repos/vloskytov-cyber/skarby/contents/images"
       );
 
-      if (!response.ok) {
-        throw new Error("Не вдалося завантажити фотографії");
-      }
+      if (!response.ok) throw new Error("Не вдалося завантажити фотографії");
 
       const files = await response.json();
 
@@ -245,7 +381,6 @@ document.addEventListener("DOMContentLoaded", () => {
             <span>📷</span>
             <p>Фотографії скоро з'являться!</p>
           </div>`;
-
         if (galleryControls) galleryControls.hidden = true;
         return;
       }
@@ -259,7 +394,6 @@ document.addEventListener("DOMContentLoaded", () => {
           <span>📸</span>
           <p>Не вдалося завантажити фотографії. Спробуйте пізніше.</p>
         </div>`;
-
       if (galleryControls) galleryControls.hidden = true;
     }
   }
@@ -271,10 +405,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const card = document.createElement("button");
       card.className = "gallery-photo";
       card.type = "button";
-      card.setAttribute(
-        "aria-label",
-        `Відкрити фотографію ${index + 1}`
-      );
+      card.setAttribute("aria-label", `Відкрити фотографію ${index + 1}`);
 
       const img = document.createElement("img");
       img.src = photo.download_url;
@@ -282,21 +413,12 @@ document.addEventListener("DOMContentLoaded", () => {
       img.loading = "lazy";
 
       card.appendChild(img);
-
-      card.addEventListener("click", () => {
-        openPhoto(index);
-      });
-
+      card.addEventListener("click", () => openPhoto(index));
       gallery.appendChild(card);
     });
 
-    if (galleryControls) {
-      galleryControls.hidden = false;
-    }
-
-    if (galleryMore) {
-      galleryMore.hidden = visiblePhotos >= allPhotos.length;
-    }
+    if (galleryControls) galleryControls.hidden = false;
+    if (galleryMore) galleryMore.hidden = visiblePhotos >= allPhotos.length;
 
     if (galleryCount) {
       galleryCount.textContent =
@@ -304,7 +426,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Показати ще три фотографії
   if (galleryMore) {
     galleryMore.addEventListener("click", () => {
       visiblePhotos += 3;
@@ -312,86 +433,59 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Відкрити фотографію
   function openPhoto(index) {
     if (!allPhotos.length || !lightbox) return;
 
     currentPhoto = index;
     updateLightbox();
-
     lightbox.classList.add("active");
     lightbox.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
-
     lightboxClose.focus();
   }
 
-  // Оновити велике фото
   function updateLightbox() {
     const photo = allPhotos[currentPhoto];
-
     lightboxImage.src = photo.download_url;
     lightboxImage.alt = `Фотографія СКАРБІВ ${currentPhoto + 1}`;
-
-    lightboxCounter.textContent =
-      `${currentPhoto + 1} / ${allPhotos.length}`;
+    lightboxCounter.textContent = `${currentPhoto + 1} / ${allPhotos.length}`;
   }
 
-  // Наступне фото
   function nextPhoto() {
     currentPhoto = (currentPhoto + 1) % allPhotos.length;
     updateLightbox();
   }
 
-  // Попереднє фото
   function prevPhoto() {
-    currentPhoto =
-      (currentPhoto - 1 + allPhotos.length) % allPhotos.length;
-
+    currentPhoto = (currentPhoto - 1 + allPhotos.length) % allPhotos.length;
     updateLightbox();
   }
 
-  // Закрити перегляд
   function closeLightbox() {
     if (!lightbox) return;
-
     lightbox.classList.remove("active");
     lightbox.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
     lightboxImage.src = "";
   }
 
-  if (lightboxClose) {
-    lightboxClose.addEventListener("click", closeLightbox);
-  }
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightboxNext) lightboxNext.addEventListener("click", nextPhoto);
+  if (lightboxPrev) lightboxPrev.addEventListener("click", prevPhoto);
 
-  if (lightboxNext) {
-    lightboxNext.addEventListener("click", nextPhoto);
-  }
-
-  if (lightboxPrev) {
-    lightboxPrev.addEventListener("click", prevPhoto);
-  }
-
-  // Закрити натисканням поза фото
   if (lightbox) {
     lightbox.addEventListener("click", event => {
-      if (event.target === lightbox) {
-        closeLightbox();
-      }
+      if (event.target === lightbox) closeLightbox();
     });
   }
 
-  // Керування клавіатурою
   document.addEventListener("keydown", event => {
     if (!lightbox || !lightbox.classList.contains("active")) return;
-
     if (event.key === "Escape") closeLightbox();
     if (event.key === "ArrowRight") nextPhoto();
     if (event.key === "ArrowLeft") prevPhoto();
   });
 
-  // Завантаження фотографій
   loadGallery();
 
   console.log("Сайт СКАРБИ успішно завантажено!");

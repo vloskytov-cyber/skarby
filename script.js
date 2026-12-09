@@ -132,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  // Елементи вікна променів
+  // Вікно променів
   const modal = document.getElementById("rayModal");
   const modalIcon = document.getElementById("modalIcon");
   const modalTitle = document.getElementById("modalTitle");
@@ -198,6 +198,201 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
+  // ФОТОГАЛЕРЕЯ
+  const gallery = document.getElementById("galleryGrid");
+  const galleryControls = document.getElementById("galleryControls");
+  const galleryMore = document.getElementById("galleryMore");
+  const galleryCount = document.getElementById("galleryCount");
+
+  const lightbox = document.getElementById("photoLightbox");
+  const lightboxImage = document.getElementById("lightboxImage");
+  const lightboxCounter = document.getElementById("lightboxCounter");
+  const lightboxClose = document.getElementById("lightboxClose");
+  const lightboxPrev = document.getElementById("lightboxPrev");
+  const lightboxNext = document.getElementById("lightboxNext");
+
+  let allPhotos = [];
+  let visiblePhotos = 3;
+  let currentPhoto = 0;
+
+  async function loadGallery() {
+    if (!gallery) return;
+
+    try {
+      const response = await fetch(
+        "https://api.github.com/repos/vloskytov-cyber/skarby/contents/images"
+      );
+
+      if (!response.ok) {
+        throw new Error("Не вдалося завантажити фотографії");
+      }
+
+      const files = await response.json();
+
+      allPhotos = files
+        .filter(file =>
+          file.type === "file" &&
+          /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name)
+        )
+        .sort((a, b) => a.name.localeCompare(b.name, "uk"));
+
+      gallery.innerHTML = "";
+
+      if (allPhotos.length === 0) {
+        gallery.innerHTML = `
+          <div class="gallery-placeholder">
+            <span>📷</span>
+            <p>Фотографії скоро з'являться!</p>
+          </div>`;
+
+        if (galleryControls) galleryControls.hidden = true;
+        return;
+      }
+
+      visiblePhotos = 3;
+      renderGallery();
+
+    } catch (error) {
+      gallery.innerHTML = `
+        <div class="gallery-placeholder">
+          <span>📸</span>
+          <p>Не вдалося завантажити фотографії. Спробуйте пізніше.</p>
+        </div>`;
+
+      if (galleryControls) galleryControls.hidden = true;
+    }
+  }
+
+  function renderGallery() {
+    gallery.innerHTML = "";
+
+    allPhotos.slice(0, visiblePhotos).forEach((photo, index) => {
+      const card = document.createElement("button");
+      card.className = "gallery-photo";
+      card.type = "button";
+      card.setAttribute(
+        "aria-label",
+        `Відкрити фотографію ${index + 1}`
+      );
+
+      const img = document.createElement("img");
+      img.src = photo.download_url;
+      img.alt = `Фотографія СКАРБІВ ${index + 1}`;
+      img.loading = "lazy";
+
+      card.appendChild(img);
+
+      card.addEventListener("click", () => {
+        openPhoto(index);
+      });
+
+      gallery.appendChild(card);
+    });
+
+    if (galleryControls) {
+      galleryControls.hidden = false;
+    }
+
+    if (galleryMore) {
+      galleryMore.hidden = visiblePhotos >= allPhotos.length;
+    }
+
+    if (galleryCount) {
+      galleryCount.textContent =
+        `Показано ${Math.min(visiblePhotos, allPhotos.length)} із ${allPhotos.length} фотографій`;
+    }
+  }
+
+  // Показати ще три фотографії
+  if (galleryMore) {
+    galleryMore.addEventListener("click", () => {
+      visiblePhotos += 3;
+      renderGallery();
+    });
+  }
+
+  // Відкрити фотографію
+  function openPhoto(index) {
+    if (!allPhotos.length || !lightbox) return;
+
+    currentPhoto = index;
+    updateLightbox();
+
+    lightbox.classList.add("active");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+
+    lightboxClose.focus();
+  }
+
+  // Оновити велике фото
+  function updateLightbox() {
+    const photo = allPhotos[currentPhoto];
+
+    lightboxImage.src = photo.download_url;
+    lightboxImage.alt = `Фотографія СКАРБІВ ${currentPhoto + 1}`;
+
+    lightboxCounter.textContent =
+      `${currentPhoto + 1} / ${allPhotos.length}`;
+  }
+
+  // Наступне фото
+  function nextPhoto() {
+    currentPhoto = (currentPhoto + 1) % allPhotos.length;
+    updateLightbox();
+  }
+
+  // Попереднє фото
+  function prevPhoto() {
+    currentPhoto =
+      (currentPhoto - 1 + allPhotos.length) % allPhotos.length;
+
+    updateLightbox();
+  }
+
+  // Закрити перегляд
+  function closeLightbox() {
+    if (!lightbox) return;
+
+    lightbox.classList.remove("active");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    lightboxImage.src = "";
+  }
+
+  if (lightboxClose) {
+    lightboxClose.addEventListener("click", closeLightbox);
+  }
+
+  if (lightboxNext) {
+    lightboxNext.addEventListener("click", nextPhoto);
+  }
+
+  if (lightboxPrev) {
+    lightboxPrev.addEventListener("click", prevPhoto);
+  }
+
+  // Закрити натисканням поза фото
+  if (lightbox) {
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+  }
+
+  // Керування клавіатурою
+  document.addEventListener("keydown", event => {
+    if (!lightbox || !lightbox.classList.contains("active")) return;
+
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowRight") nextPhoto();
+    if (event.key === "ArrowLeft") prevPhoto();
+  });
+
+  // Завантаження фотографій
+  loadGallery();
 
   console.log("Сайт СКАРБИ успішно завантажено!");
 });

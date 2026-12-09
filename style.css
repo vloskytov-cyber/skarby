@@ -44,6 +44,8 @@ button {
   margin: 0 auto;
 }
 
+/* ШАПКА ТА НАВІГАЦІЯ */
+
 .header {
   position: sticky;
   top: 0;
@@ -97,6 +99,8 @@ button {
   font-size: 27px;
   cursor: pointer;
 }
+
+/* ГОЛОВНИЙ ЕКРАН */
 
 .hero {
   position: relative;
@@ -201,6 +205,8 @@ button {
   margin-top: 45px;
 }
 
+/* СОНЦЕ З ШІСТЬМА ПРОМЕНЯМИ */
+
 .hero-sun {
   width: 260px;
   height: 260px;
@@ -248,6 +254,8 @@ button {
   50% { transform: translateY(-12px) rotate(4deg); }
 }
 
+/* СЕКЦІЇ */
+
 .section {
   padding: 90px 0;
   background: var(--bg);
@@ -269,6 +277,8 @@ button {
 .section-heading p {
   color: var(--muted);
 }
+
+/* ПРО НАС */
 
 .about-grid {
   display: grid;
@@ -325,6 +335,8 @@ button {
   color: var(--text);
 }
 
+/* ПРОМЕНІ */
+
 .rays-section,
 .gallery-section {
   background: var(--bg-deep);
@@ -344,7 +356,11 @@ button {
   padding: 27px;
   cursor: pointer;
   color: var(--text);
-  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s, background 0.25s;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    border-color 0.25s,
+    background 0.25s;
 }
 
 .ray-card:hover {
@@ -379,6 +395,8 @@ button {
   font-weight: 800;
 }
 
+/* ПУСТИЙ СТАН */
+
 .empty-state {
   text-align: center;
   padding: 45px 20px;
@@ -401,7 +419,7 @@ button {
   margin-bottom: 15px;
 }
 
-/* Фотогалерея */
+/* ФОТОГАЛЕРЕЯ */
 
 .gallery-grid {
   display: grid;
@@ -506,7 +524,7 @@ button {
   margin-top: 20px;
 }
 
-/* Повноекранний перегляд фотографій */
+/* ПОВНОЕКРАННИЙ ПЕРЕГЛЯД ФОТОГРАФІЙ */
 
 .lightbox {
   display: none;
@@ -595,6 +613,8 @@ button {
   right: 18px;
 }
 
+/* ІДЕЇ */
+
 .idea-box {
   max-width: 750px;
   margin: 0 auto;
@@ -632,6 +652,8 @@ button {
   margin: 15px 0 0 !important;
 }
 
+/* ПРИЄДНАТИСЯ */
+
 .join-section {
   background: linear-gradient(120deg, #172944, #263e60);
   border-top: 1px solid var(--border);
@@ -661,6 +683,8 @@ button {
   background: var(--gold);
   color: var(--bg-deep);
 }
+
+/* КОНТАКТИ */
 
 .contacts-grid {
   display: grid;
@@ -736,6 +760,8 @@ button {
   font-weight: 800;
 }
 
+/* ПІДВАЛ */
+
 .footer {
   background: var(--bg-deep);
   border-top: 1px solid var(--border);
@@ -756,7 +782,7 @@ button {
   font-size: 11px;
 }
 
-/* Вікно променів */
+/* МОДАЛЬНЕ ВІКНО ПРОМЕНІВ */
 
 .modal {
   display: none;
@@ -786,8 +812,15 @@ button {
 }
 
 @keyframes modalIn {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .modal-close {
@@ -836,12 +869,97 @@ button {
   margin-top: 25px;
 }
 
+/* КЕРІВНИКИ ПРОМЕНІВ — БЕЗ ФОТО */
+
+.modal-leaders {
+  margin-top: 28px;
+}
+
+.modal-leaders > h3 {
+  color: var(--gold);
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+.leader-profile {
+  display: block;
+  padding: 18px;
+  margin-bottom: 13px;
+  background: var(--panel-light);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.leader-profile:hover {
+  border-color: rgba(239, 198, 107, 0.6);
+  background: var(--panel-hover);
+}
+
+.leader-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.leader-details h4 {
+  color: var(--gold-light);
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.leader-details a {
+  color: var(--text);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  transition: color 0.2s;
+}
+
+.leader-details a:hover {
+  color: var(--gold);
+}
+
+.leader-role {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 0 !important;
+}
+
+.no-leader {
+  padding: 15px;
+  background: var(--panel-light);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+.leader-plan {
+  margin-top: 12px;
+  display: inline-flex;
+}
+
+.plan-disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.plan-disabled:hover {
+  transform: none;
+  background: var(--gold);
+}
+
+/* ФОКУС ДЛЯ КЛАВІАТУРИ */
+
 :focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 4px;
 }
 
-/* Адаптація для планшетів */
+/* АДАПТАЦІЯ ДЛЯ ПЛАНШЕТІВ */
 
 @media (max-width: 900px) {
   .nav-links {
@@ -861,7 +979,7 @@ button {
   }
 }
 
-/* Адаптація для телефонів */
+/* АДАПТАЦІЯ ДЛЯ ТЕЛЕФОНІВ */
 
 @media (max-width: 700px) {
   .nav {
@@ -1011,226 +1129,37 @@ button {
   }
 }
 
+/* МАЛЕНЬКІ ТЕЛЕФОНИ */
+
+@media (max-width: 480px) {
+  .leader-profile {
+    padding: 14px;
+  }
+
+  .leader-details h4 {
+    font-size: 14px;
+  }
+
+  .leader-details a {
+    font-size: 12px;
+  }
+
+  .modal-content {
+    padding: 28px 18px;
+  }
+}
+
 @media (max-width: 380px) {
   .gallery-grid {
     grid-template-columns: 1fr;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  
-/* КЕРІВНИКИ ПРОМЕНІВ */
-
-.modal-leaders {
-  margin-top: 28px;
-}
-
-.modal-leaders > h3 {
-  color: var(--gold);
-  font-size: 17px;
-  margin-bottom: 15px;
-}
-
-.leader-profile {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 16px;
-  margin-bottom: 13px;
-  background: var(--panel-light);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-}
-
-.leader-photo {
-  width: 105px;
-  height: 120px;
-  flex-shrink: 0;
-  object-fit: cover;
-  border-radius: 11px;
-  border: 1px solid var(--gold);
-  background: var(--bg-deep);
-}
-
-.leader-details {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  min-width: 0;
-}
-
-.leader-details h4 {
-  color: var(--gold-light);
-  font-size: 16px;
-  line-height: 1.4;
-}
-
-.leader-details a {
-  color: var(--text);
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
-.leader-details a:hover {
-  color: var(--gold);
-}
-
-.leader-role {
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.no-leader {
-  padding: 15px;
-  background: var(--panel-light);
-  border-radius: 12px;
-  color: var(--muted);
-}
-
-.leader-plan {
-  margin-top: 12px;
-  display: inline-flex;
-}
-
-.plan-disabled {
-  opacity: 0.7;
-  cursor: default;
-}
-
-@media (max-width: 480px) {
-  .leader-profile {
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px;
-  }
-
-  .leader-photo {
-    width: 82px;
-    height: 100px;
-  }
-
-  .leader-details h4 {
-    font-size: 14px;
-  }
-
-  .leader-details a {
-    font-size: 12px;
+  .about-main {
+    padding: 25px 20px;
   }
 }
 
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* КЕРІВНИКИ ПРОМЕНІВ */
-
-.modal-leaders {
-  margin-top: 28px;
-}
-
-.modal-leaders > h3 {
-  color: var(--gold);
-  font-size: 17px;
-  margin-bottom: 15px;
-}
-
-.leader-profile {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 16px;
-  margin-bottom: 13px;
-  background: var(--panel-light);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-}
-
-.leader-photo {
-  width: 105px;
-  height: 120px;
-  flex-shrink: 0;
-  object-fit: cover;
-  border-radius: 11px;
-  border: 1px solid var(--gold);
-  background: var(--bg-deep);
-}
-
-.leader-details {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  min-width: 0;
-}
-
-.leader-details h4 {
-  color: var(--gold-light);
-  font-size: 16px;
-  line-height: 1.4;
-}
-
-.leader-details a {
-  color: var(--text);
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
-.leader-details a:hover {
-  color: var(--gold);
-}
-
-.leader-role {
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.no-leader {
-  padding: 15px;
-  background: var(--panel-light);
-  border-radius: 12px;
-  color: var(--muted);
-}
-
-.leader-plan {
-  margin-top: 12px;
-  display: inline-flex;
-}
-
-.plan-disabled {
-  opacity: 0.7;
-  cursor: default;
-}
-
-/* Адаптація карток керівників */
-
-@media (max-width: 480px) {
-  .leader-profile {
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px;
-  }
-
-  .leader-photo {
-    width: 82px;
-    height: 100px;
-  }
-
-  .leader-details h4 {
-    font-size: 14px;
-  }
-
-  .leader-details a {
-    font-size: 12px;
-  }
-}
-
-/* Зменшення анімації */
+/* ЗМЕНШЕННЯ АНІМАЦІЇ */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1238,6 +1167,7 @@ button {
   *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

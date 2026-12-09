@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ІНФОРМАЦІЯ ПРО ПРОМЕНІ ТА ЇХНІХ КЕРІВНИКІВ
+  // ІНФОРМАЦІЯ ПРО ПРОМЕНІ ТА КЕРІВНИКІВ
   const rayInformation = {
     sport: {
       icon: "⚽",
@@ -44,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
           name: "Тякова Устінья Євгенівна",
           phone: "+380 63 630 37 57",
           telegram: "@ustishnaa",
-          photo: "images/sport-leader.jpg"
+          photo: "images/sport-leader.webp"
         }
       ]
     },
@@ -71,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
           role: "Голова променю",
           phone: "+380 50 744 31 52",
           telegram: "@Vaixksks",
-          photo: "images/discipline-leader.jpg"
+          photo: "images/discipline-leader.webp"
         }
       ]
     },
@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
           name: "Гребенюк Ніколь Олександрівна",
           phone: "+380 66 351 50 98",
           telegram: "@g_nikol_33",
-          photo: "images/ecology-leader.jpg"
+          photo: "images/ecology-leader.webp"
         }
       ]
     },
@@ -122,13 +122,14 @@ document.addEventListener("DOMContentLoaded", () => {
         {
           name: "Шуліко Софія Юріївна",
           phone: "+380 68 900 11 35",
-          photo: "images/culture-sofia.jpg"
+          photo: "images/culture-sofia.webp"
         },
         {
           name: "Сич Вікторія Олександрівна",
+          role: "2-га голова культурно-масового променя",
           phone: "+380 98 050 92 52",
           telegram: "@SvikysikS",
-          photo: "images/culture-viktoria.jpg"
+          photo: "images/culture-viktoria.webp"
         }
       ]
     },
@@ -173,7 +174,7 @@ document.addEventListener("DOMContentLoaded", () => {
           name: "Мазур Кіра Євгенівна",
           phone: "+380 99 952 49 60",
           telegram: "@Kira203_k",
-          photo: "images/patriot-leader.jpg"
+          photo: "images/patriot-leader.webp"
         }
       ]
     }
@@ -193,7 +194,6 @@ document.addEventListener("DOMContentLoaded", () => {
     modal && modalIcon && modalTitle && modalDescription &&
     modalTasks && modalEvents && closeModal && modalCloseButton
   ) {
-    // Створюємо місце для інформації про керівників
     const leadersContainer = document.createElement("div");
     leadersContainer.id = "modalLeaders";
     leadersContainer.className = "modal-leaders";
@@ -227,7 +227,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // КЕРІВНИКИ ПРОМЕНЮ
         const leadersHeading = document.createElement("h3");
-        leadersHeading.textContent = "Керівник променю";
+        leadersHeading.textContent = ray.leaders.length > 1
+          ? "Керівники променю"
+          : "Керівник променю";
+
         leadersContainer.appendChild(leadersHeading);
 
         if (ray.leaders.length === 0) {
@@ -301,14 +304,14 @@ document.addEventListener("DOMContentLoaded", () => {
           planButton.href = planLinks[card.dataset.ray];
           planButton.target = "_blank";
           planButton.rel = "noopener";
-          leadersContainer.appendChild(planButton);
         } else {
           planButton.href = "#";
           planButton.classList.add("plan-disabled");
           planButton.textContent = "📋 План роботи — незабаром";
           planButton.addEventListener("click", event => event.preventDefault());
-          leadersContainer.appendChild(planButton);
         }
+
+        leadersContainer.appendChild(planButton);
 
         modal.classList.add("active");
         modal.setAttribute("aria-hidden", "false");
@@ -362,7 +365,9 @@ document.addEventListener("DOMContentLoaded", () => {
         "https://api.github.com/repos/vloskytov-cyber/skarby/contents/images"
       );
 
-      if (!response.ok) throw new Error("Не вдалося завантажити фотографії");
+      if (!response.ok) {
+        throw new Error("Не вдалося завантажити фотографії");
+      }
 
       const files = await response.json();
 
@@ -381,6 +386,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <span>📷</span>
             <p>Фотографії скоро з'являться!</p>
           </div>`;
+
         if (galleryControls) galleryControls.hidden = true;
         return;
       }
@@ -394,7 +400,9 @@ document.addEventListener("DOMContentLoaded", () => {
           <span>📸</span>
           <p>Не вдалося завантажити фотографії. Спробуйте пізніше.</p>
         </div>`;
+
       if (galleryControls) galleryControls.hidden = true;
+      console.error(error);
     }
   }
 
@@ -438,31 +446,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
     currentPhoto = index;
     updateLightbox();
+
     lightbox.classList.add("active");
     lightbox.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
-    lightboxClose.focus();
+
+    if (lightboxClose) lightboxClose.focus();
   }
 
   function updateLightbox() {
     const photo = allPhotos[currentPhoto];
+
     lightboxImage.src = photo.download_url;
     lightboxImage.alt = `Фотографія СКАРБІВ ${currentPhoto + 1}`;
     lightboxCounter.textContent = `${currentPhoto + 1} / ${allPhotos.length}`;
   }
 
   function nextPhoto() {
+    if (!allPhotos.length) return;
+
     currentPhoto = (currentPhoto + 1) % allPhotos.length;
     updateLightbox();
   }
 
   function prevPhoto() {
+    if (!allPhotos.length) return;
+
     currentPhoto = (currentPhoto - 1 + allPhotos.length) % allPhotos.length;
     updateLightbox();
   }
 
   function closeLightbox() {
     if (!lightbox) return;
+
     lightbox.classList.remove("active");
     lightbox.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
@@ -481,6 +497,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("keydown", event => {
     if (!lightbox || !lightbox.classList.contains("active")) return;
+
     if (event.key === "Escape") closeLightbox();
     if (event.key === "ArrowRight") nextPhoto();
     if (event.key === "ArrowLeft") prevPhoto();
